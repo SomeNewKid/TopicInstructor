@@ -1,0 +1,53 @@
+planning_task:
+  description: >
+    Create a detailed outline for a learning guide about {topic}.
+
+    The outline should include:
+    - A compelling title
+    - An introduction hook
+    - 3-5 main sections with key points to cover in each
+    - Practical examples or exercises where helpful
+    - A conclusion with recommended next steps
+
+    Make the outline detailed enough that a writer can produce
+    a full learning guide from it without additional research.
+  expected_output: >
+    A structured learning guide outline with a title, introduction notes,
+    detailed section breakdowns, practical example notes, and conclusion notes.
+  agent: planner
+
+writing_task:
+  description: >
+    Using the outline provided, write a full learning guide about {topic}.
+
+    Requirements:
+    - Follow the outline structure closely
+    - Write in a clear, engaging, and conversational tone
+    - Explain concepts before relying on jargon
+    - Include practical examples or learner activities where helpful
+    - Include a strong introduction and conclusion
+    - Target around 800-1200 words
+  expected_output: >
+    A complete learning guide in markdown format, ready for editing.
+    The guide should follow the outline and be well-written with
+    clear transitions between sections.
+  agent: writer
+
+editing_task:
+  description: >
+    Review and edit the learning guide about {topic}.
+
+    Focus on:
+    - Fixing any grammar or spelling errors
+    - Improving sentence clarity and flow
+    - Ensuring consistent tone throughout
+    - Strengthening the introduction and conclusion
+    - Removing any redundancy
+    - Making the guide more useful for learners
+
+    Do not rewrite the guide. Refine and polish it.
+  expected_output: >
+    The final, polished learning guide in markdown format without code fences.
+    Publication-ready with clean formatting and professional prose.
+  agent: editor
+  output_file: output/post.md
